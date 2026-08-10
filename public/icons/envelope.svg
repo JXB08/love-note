@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#FDF6E3"/>
+  <path d="M20 60 L96 120 L172 60 L172 150 Q172 160 162 160 L30 160 Q20 160 20 150 Z" fill="#E8D5B5" stroke="#C9A87C" stroke-width="4"/>
+  <path d="M20 60 L96 120 L172 60" fill="none" stroke="#C9A87C" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="96" cy="130" r="14" fill="#D9534F"/>
+  <text x="96" y="135" text-anchor="middle" font-size="14" fill="#fff" font-family="serif">LOVE</text>
+</svg>

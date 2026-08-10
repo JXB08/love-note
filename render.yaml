@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: love-note
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: VAPID_PUBLIC_KEY
+        generateValue: false
+      - key: VAPID_PRIVATE_KEY
+        generateValue: false
+      - key: VAPID_SUBJECT
+        value: mailto:love-note@example.com
+      - key: PORT
+        value: 10000

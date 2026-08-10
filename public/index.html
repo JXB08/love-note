@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>纸条寄送｜Love Note</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/envelope.svg" />
+  <meta name="theme-color" content="#D9534F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* Critical fallback in case Tailwind CDN is blocked or slow */
+    .hidden { display: none !important; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .bg-warm { background-color: #FDF6E3; }
+    .text-stone-800 { color: #292524; }
+  </style>
+</head>
+<body class="bg-warm text-stone-800 min-h-screen font-sans">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-warm/90 backdrop-blur border-b border-stone-200/60">
+    <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-7 h-7 text-red-500" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+        <span class="font-serif font-bold text-lg tracking-wide text-stone-700">纸条寄送</span>
+      </div>
+      <button id="receiverBtn" class="text-sm px-3 py-1.5 rounded-full bg-stone-800 text-warm hover:bg-stone-700 transition">
+        我是收件人
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 py-6">
+    <!-- Step indicator -->
+    <nav class="flex items-center justify-between mb-8" aria-label="Progress">
+      <div class="step-item active" data-step="1">
+        <div class="step-circle">1</div>
+        <span class="step-label">选邮票</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="2">
+        <div class="step-circle">2</div>
+        <span class="step-label">写纸条</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="3">
+        <div class="step-circle">3</div>
+        <span class="step-label">发送</span>
+      </div>
+    </nav>
+
+    <!-- Step 1: Choose stamp -->
+    <section id="step1" class="step-panel">
+      <h1 class="font-serif text-2xl font-bold text-center mb-2">挑选一枚邮票</h1>
+      <p class="text-center text-stone-500 text-sm mb-6">每一枚邮票都代表一种心情</p>
+
+      <div class="grid grid-cols-2 gap-4" id="stampGrid">
+        <!-- Stamps injected by JS -->
+      </div>
+
+      <div class="mt-8 flex justify-end">
+        <button id="toStep2" class="btn-primary" disabled>
+          下一步
+          <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Write note -->
+    <section id="step2" class="step-panel hidden">
+      <h1 class="font-serif text-2xl font-bold text-center mb-6">写下你的心意</h1>
+
+      <form id="noteForm" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium mb-1.5">正文 <span class="text-stone-400 font-normal">（无字数限制）</span></label>
+          <textarea id="content" rows="6" placeholder="在这里写下你想对 TA 说的话…"
+            class="w-full rounded-xl border border-stone-300 bg-white/70 p-4 focus:outline-none focus:ring-2 focus:ring-red-400 resize-none leading-relaxed"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1.5">收件人昵称</label>
+            <input id="recipientName" type="text" placeholder="例如：小鹿" maxlength="20"
+              class="w-full rounded-xl border border-stone-300 bg-white/70 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1.5">寄件人昵称</label>
+            <input id="senderName" type="text" placeholder="例如：阿树" maxlength="20"
+              class="w-full rounded-xl border border-stone-300 bg-white/70 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1.5">收件人 ID</label>
+          <input id="recipientId" type="text" placeholder="请向对方索取 TA 的收件 ID"
+            class="w-full rounded-xl border border-stone-300 bg-white/70 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-400" />
+          <p class="text-xs text-stone-500 mt-1">让对方点击右上角「我是收件人」获取 ID</p>
+        </div>
+
+        <div class="flex items-center justify-between bg-white/50 rounded-xl px-4 py-3 border border-stone-200">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-sm font-medium">定时寄出</span>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="scheduleToggle" class="sr-only peer" />
+            <div class="w-11 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
+          </label>
+        </div>
+
+        <div id="scheduleWrap" class="hidden">
+          <label class="block text-sm font-medium mb-1.5">预约时间</label>
+          <input id="scheduledAt" type="datetime-local"
+            class="w-full rounded-xl border border-stone-300 bg-white/70 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+      </form>
+
+      <div class="mt-8 flex justify-between">
+        <button id="backToStep1" class="btn-secondary">上一步</button>
+        <button id="toStep3" class="btn-primary">
+          下一步
+          <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: Preview & send -->
+    <section id="step3" class="step-panel hidden">
+      <h1 class="font-serif text-2xl font-bold text-center mb-6">确认并寄出</h1>
+
+      <div class="bg-white/70 rounded-2xl border border-stone-200 p-6 shadow-sm relative overflow-hidden">
+        <div id="previewStamp" class="absolute top-4 right-4 w-16 h-20"></div>
+
+        <div class="mb-4">
+          <span class="text-xs text-stone-400">致</span>
+          <p id="previewRecipient" class="font-medium text-lg"></p>
+        </div>
+
+        <div class="min-h-[120px] bg-paper rounded-xl p-4 mb-4 leading-relaxed whitespace-pre-wrap">
+          <p id="previewContent"></p>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs text-stone-400">来自</span>
+            <p id="previewSender" class="font-medium"></p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-stone-400">发送时间</span>
+            <p id="previewTime" class="font-medium"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex justify-between">
+        <button id="backToStep2" class="btn-secondary">返回修改</button>
+        <button id="sendBtn" class="btn-primary btn-large">
+          <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+          塞入信封
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Envelope sending overlay -->
+  <div id="sendOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-warm">
+    <div class="envelope-scene">
+      <div class="envelope">
+        <div class="envelope-pocket"></div>
+        <div class="envelope-paper">
+          <div class="paper-lines"></div>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">
+          <span>❤</span>
+        </div>
+      </div>
+    </div>
+
+    <p id="sendOverlayText" class="mt-10 text-xl font-serif text-stone-700 opacity-0 transition-opacity duration-700">纸条已塞入信封</p>
+
+    <div id="sendStatusPanel" class="mt-6 text-center opacity-0 transition-opacity duration-700">
+      <p id="sendStatusText" class="text-stone-600"></p>
+      <button id="sendAgainBtn" class="mt-4 btn-primary">再寄一封</button>
+    </div>
+  </div>
+
+  <!-- Receiver modal -->
+  <div id="receiverModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="receiverBackdrop"></div>
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11/12 max-w-sm bg-warm rounded-2xl shadow-2xl p-6 border border-stone-200"
+      role="dialog" aria-modal="true">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-serif text-xl font-bold">我是收件人</h2>
+        <button id="closeReceiverModal" class="text-stone-400 hover:text-stone-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="receiverStep0">
+        <p class="text-sm text-stone-600 mb-4">开启通知后，你会获得一个专属收件 ID。把 ID 发给寄件人，纸条到达时手机会收到推送。</p>
+        <button id="enableNotifyBtn" class="w-full btn-primary">
+          开启推送通知
+        </button>
+        <p id="receiverError" class="text-red-500 text-sm mt-3 hidden"></p>
+      </div>
+
+      <div id="receiverStep1" class="hidden">
+        <p class="text-sm text-stone-600 mb-3">你的专属收件 ID：</p>
+        <div class="flex items-center gap-2 mb-4">
+          <div id="receiverIdBox" class="flex-1 bg-white rounded-xl border border-stone-300 px-4 py-3 text-center font-mono text-xl tracking-widest"></div>
+          <button id="copyIdBtn" class="px-3 py-3 rounded-xl bg-stone-200 hover:bg-stone-300 transition" title="复制">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-sm text-stone-600 mb-2">分享链接：</p>
+        <div class="bg-white rounded-xl border border-stone-300 px-3 py-2 text-xs break-all mb-4" id="receiverShareUrl"></div>
+
+        <p class="text-xs text-stone-500">请保持浏览器或 PWA 在后台运行，以便准时收到推送。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-stone-800 text-white text-sm shadow-lg opacity-0 pointer-events-none transition-opacity z-50"
+    role="status">
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
