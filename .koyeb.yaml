@@ -1,0 +1,16 @@
+name: love-note
+
+git:
+  repository: github.com/JXB08/love-note
+  branch: main
+  build_command: npm install
+  run_command: npm start
+
+ports:
+  - port: 3000
+    protocol: http
+
+env:
+  PORT: "3000"
+  VAPID_SUBJECT: "mailto:love-note@example.com"
+  # Add VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY in the Koyeb dashboard after deploy.
