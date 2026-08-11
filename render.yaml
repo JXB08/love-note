@@ -6,12 +6,9 @@ services:
     startCommand: npm start
     envVars:
       - key: NODE_VERSION
-        value: 20
-      - key: VAPID_PUBLIC_KEY
-        generateValue: false
-      - key: VAPID_PRIVATE_KEY
-        generateValue: false
+        value: '20'
       - key: VAPID_SUBJECT
-        value: mailto:love-note@example.com
+        value: 'mailto:love-note@example.com'
       - key: PORT
-        value: 10000
+        value: '10000'
+      # Add VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY manually in the Render dashboard after deploy.
